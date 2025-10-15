@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Unidades</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    select, input, button {
+      font-size: 1rem;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    input {
+      width: 150px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #38bdf8;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #0284c7;
+    }
+
+    #resultado {
+      font-size: 1.5rem;
+      margin-top: 20px;
+      color: #a3e635;
+    }
+  </style>
+</head>
+<body>
+  <h1>Conversor de Unidades</h1>
+
+  <label for="valor">Introduce un valor:</label><br>
+  <input type="number" id="valor" placeholder="Ej: 100"><br>
+
+  <label for="tipo">Selecciona el tipo de conversión:</label><br>
+  <select id="tipo">
+    <option value="celsius-fahrenheit">Celsius → Fahrenheit</option>
+    <option value="fahrenheit-celsius">Fahrenheit → Celsius</option>
+    <option value="km-millas">Kilómetros → Millas</option>
+    <option value="millas-km">Millas → Kilómetros</option>
+  </select><br>
+
+  <button onclick="convertir()">Convertir</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function convertir() {
+      const valor = parseFloat(document.getElementById("valor").value);
+      const tipo = document.getElementById("tipo").value;
+      const resultado = document.getElementById("resultado");
+
+      if (isNaN(valor)) {
+        resultado.innerText = "Por favor, ingresa un número válido.";
+        resultado.style.color = "#f87171"; // rojo
+        return;
+      }
+
+      let conversion = 0;
+      let unidad = "";
+
+      switch (tipo) {
+        case "celsius-fahrenheit":
+          conversion = (valor * 9/5) + 32;
+          unidad = "°F";
+          break;
+        case "fahrenheit-celsius":
+          conversion = (valor - 32) * 5/9;
+          unidad = "°C";
+          break;
+        case "km-millas":
+          conversion = valor * 0.621371;
+          unidad = "mi";
+          break;
+        case "millas-km":
+          conversion = valor / 0.621371;
+          unidad = "km";
+          break;
+      }
+
+      resultado.innerText = `Resultado: ${conversion.toFixed(2)} ${unidad}`;
+      resultado.style.color = "#a3e635"; // verde lima
+    }
+  </script>
+</body>
+</html>
